@@ -1,0 +1,240 @@
+---
+import { COPY, type Lang } from "../copy.ts";
+import Logo from "./Logo.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const copy = COPY[Astro.props.lang];
+const other = COPY[Astro.props.lang === "en" ? "zh-TW" : "en"];
+const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+---
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={`${site}${copy.path}`} />
+    <link rel="alternate" hreflang={copy.htmlLang} href={`${site}${copy.path}`} />
+    <link rel="alternate" hreflang={other.htmlLang} href={`${site}${other.path}`} />
+    <link rel="alternate" hreflang="x-default" href={`${site}/`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:url" content={`${site}${copy.path}`} />
+    <meta property="og:image" content={`${site}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href={copy.path}><Logo label={copy.logoLabel} /></a>
+      <a class="lang" href={copy.switchTo} hreflang={other.htmlLang} lang={other.htmlLang}>{copy.switchLabel}</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>{copy.headline}</h1>
+        <p class="lead">{copy.lead}</p>
+      </section>
+
+      <section class="flow" aria-labelledby="flow-title">
+        <h2 id="flow-title">{copy.flowTitle}</h2>
+        <ol>
+          {
+            copy.flow.map((step) => (
+              <li>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="features" aria-labelledby="features-title">
+        <h2 id="features-title">{copy.featuresTitle}</h2>
+        <ul>
+          {
+            copy.features.map((feature) => (
+              <li>
+                <h3>{feature.title}</h3>
+                <p>{feature.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer>{copy.footer}</footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --yellow: #feb801;
+    --blue: #1598fe;
+    --navy: #042342;
+    --bg: light-dark(#f7f9fc, #07121f);
+    --panel: light-dark(#ffffff, #0d1d31);
+    --text: light-dark(#042342, #e8eef6);
+    --muted: light-dark(#4a5d74, #a9b8ca);
+    --border: light-dark(#e3e9f1, #1d3049);
+    --focus: light-dark(#0b6fd1, #6cbcff);
+    font-family:
+      ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .bar,
+  main,
+  footer {
+    width: min(1080px, 100% - 40px);
+    margin-inline: auto;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .brand {
+    display: block;
+    color: var(--text);
+  }
+
+  .logo {
+    display: block;
+    width: clamp(150px, 30vw, 200px);
+    height: auto;
+  }
+
+  .lang {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  .lang:hover {
+    border-color: var(--blue);
+  }
+
+  .hero {
+    padding-block: clamp(48px, 10vw, 112px) clamp(40px, 7vw, 80px);
+    max-width: 760px;
+  }
+
+  h1 {
+    margin: 0 0 20px;
+    font-size: clamp(32px, 5.5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(17px, 2.2vw, 20px);
+  }
+
+  h2 {
+    margin: 0 0 20px;
+    font-size: 24px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  section p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .flow,
+  .features {
+    padding-block: 32px;
+  }
+
+  .flow ol,
+  .features ul {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flow ol {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    counter-reset: step;
+  }
+
+  .features ul {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .flow li,
+  .features li {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+
+  .flow li {
+    counter-increment: step;
+  }
+
+  .flow li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .features li {
+    border-top: 4px solid var(--blue);
+  }
+
+  footer {
+    padding-block: 48px 40px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
