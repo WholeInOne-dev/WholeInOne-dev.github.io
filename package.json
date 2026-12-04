@@ -9,5 +9,6 @@
   },
   "dependencies": {
     "astro": "^7.4.14"
-  }
+  },
+  "packageManager": "pnpm@12.24.0"
 }
