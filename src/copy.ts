@@ -10,17 +10,10 @@ export interface Card {
   body: string;
 }
 
-export interface Detail {
+export interface Gallery {
   /** The file name in src/assets/shots/, without the extension. */
   shot: string;
-  caption: string;
-}
-
-export interface Gallery {
-  shot: string;
   alt: string;
-  /** The close-up crops that replace the full screenshot on narrow screens. */
-  details: Detail[];
 }
 
 export interface Feature extends Card {
@@ -47,10 +40,6 @@ export interface Copy {
   ui: {
     enlarge: string;
     close: string;
-    mobileView: string;
-    fullShot: string;
-    sampleData: string;
-    guideShot: string;
     backToTop: string;
   };
   hero: {
@@ -60,11 +49,12 @@ export interface Copy {
     detail: string;
     primary: string;
     secondary: string;
-    pills: string[];
     browserLabel: string;
     browserNote: string;
     gallery: Gallery;
     noteTitle: string;
+    /** The same steps without arrows, for narrow screens. */
+    noteTitleNarrow: string;
     noteBody: string;
     footLabel: string;
     footText: string;
@@ -102,10 +92,6 @@ export const COPY: Record<Lang, Copy> = {
     ui: {
       enlarge: "放大截圖",
       close: "關閉截圖",
-      mobileView: "產品細節・行動版檢視",
-      fullShot: "查看完整原始畫面 ↗",
-      sampleData: "產品介面・範例資料已匿名化",
-      guideShot: "產品介面・內建操作指南",
       backToTop: "回到頂端 ↑",
     },
     hero: {
@@ -115,18 +101,14 @@ export const COPY: Record<Lang, Copy> = {
       detail: "透過對話查詢組織文件，取得以原文為依據的回答，並掌握自己的知識管理權。",
       primary: "了解運作方式",
       secondary: "探索產品功能",
-      pills: ["自主部署", "原文為據", "人工審核 FAQ"],
       browserLabel: "WholeInOne / 對話",
       browserNote: "產品介面示意",
       gallery: {
         shot: "hero",
         alt: "對話畫面：回答引用範例研究計畫書，並可對單一段落提出回饋",
-        details: [
-          { shot: "hero-answer", caption: "回答預覽" },
-          { shot: "hero-citation", caption: "來源引用" },
-        ],
       },
       noteTitle: "搜尋 → 閱讀 → 回答",
+      noteTitleNarrow: "搜尋、閱讀、回答",
       noteBody: "透過文件與頁碼引用進行核對。",
       footLabel: "以您的知識為核心",
       footText: "一站式工作空間，不只是聊天機器人。",
@@ -153,10 +135,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "chat",
             alt: "對話畫面與對話清單",
-            details: [
-              { shot: "chat-start", caption: "開始對話" },
-              { shot: "chat-composer", caption: "訊息與附件控制項" },
-            ],
           },
         },
         {
@@ -166,10 +144,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "files",
             alt: "「我的檔案」畫面：上傳區與儲存空間配額",
-            details: [
-              { shot: "files-upload", caption: "選擇上傳檔案" },
-              { shot: "files-quota", caption: "個人儲存空間配額" },
-            ],
           },
         },
         {
@@ -179,11 +153,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "documents",
             alt: "文件管理畫面：資料夾、上傳區與處理狀態",
-            details: [
-              { shot: "documents-folders", caption: "瀏覽共用資料夾" },
-              { shot: "documents-upload", caption: "上傳至所選資料夾" },
-              { shot: "documents-status", caption: "文件處理狀態" },
-            ],
           },
         },
         {
@@ -193,10 +162,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "workspaces",
             alt: "Workspace 畫面：成員與文件選取範圍的管理",
-            details: [
-              { shot: "workspaces-list", caption: "選擇 workspace" },
-              { shot: "workspaces-invite", caption: "邀請成員並指派角色" },
-            ],
           },
         },
         {
@@ -206,11 +171,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "faq",
             alt: "FAQ 畫面：候選項目與人工審核流程",
-            details: [
-              { shot: "faq-candidates", caption: "瀏覽 FAQ 候選項目" },
-              { shot: "faq-review", caption: "審閱候選項目" },
-              { shot: "faq-editor", caption: "開啟回饋編輯器" },
-            ],
           },
         },
       ],
@@ -237,10 +197,6 @@ export const COPY: Record<Lang, Copy> = {
       gallery: {
         shot: "help",
         alt: "內建的 WholeInOne 使用者指南與說明導覽",
-        details: [
-          { shot: "help-topics", caption: "瀏覽說明主題" },
-          { shot: "help-guide", caption: "在應用程式內閱讀指南" },
-        ],
       },
     },
     deployment: {
@@ -278,7 +234,7 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     closing: { title: "讓您的知識為您工作。", body: "WholeInOne — 您的知識。您的 AI。", cta: "探索產品" },
-    footer: "© WholeInOne. 保留所有權利。",
+    footer: "© 2026 WholeInOne. 保留所有權利。",
   },
   en: {
     htmlLang: "en",
@@ -302,10 +258,6 @@ export const COPY: Record<Lang, Copy> = {
     ui: {
       enlarge: "Enlarge screenshot",
       close: "Close screenshot",
-      mobileView: "Product details · mobile view",
-      fullShot: "View full original screenshot ↗",
-      sampleData: "Product UI · Sample data anonymized",
-      guideShot: "Product UI · Built-in user guide",
       backToTop: "Back to top ↑",
     },
     hero: {
@@ -316,18 +268,14 @@ export const COPY: Record<Lang, Copy> = {
         "Ask questions across your organization’s documents. Get answers grounded in original sources, with the control to manage your own knowledge.",
       primary: "See how it works",
       secondary: "Explore the product",
-      pills: ["Self-hosted", "Source-grounded", "Human-reviewed FAQ"],
       browserLabel: "WholeInOne / Chat",
       browserNote: "Illustrative product UI",
       gallery: {
         shot: "hero",
         alt: "Chat view: an answer cites a sample research proposal, with feedback on a single passage",
-        details: [
-          { shot: "hero-answer", caption: "Answer preview" },
-          { shot: "hero-citation", caption: "Source citation" },
-        ],
       },
       noteTitle: "Search → read → answer",
+      noteTitleNarrow: "Search, read, answer",
       noteBody: "Verify with document and page citations.",
       footLabel: "BUILT AROUND YOUR KNOWLEDGE",
       footText: "One workspace. More than a chatbot.",
@@ -354,10 +302,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "chat",
             alt: "Chat interface with conversation history",
-            details: [
-              { shot: "chat-start", caption: "Start a conversation" },
-              { shot: "chat-composer", caption: "Message and attachment controls" },
-            ],
           },
         },
         {
@@ -367,10 +311,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "files",
             alt: "Personal file upload and storage",
-            details: [
-              { shot: "files-upload", caption: "Choose files to upload" },
-              { shot: "files-quota", caption: "Personal storage quota" },
-            ],
           },
         },
         {
@@ -384,11 +324,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "documents",
             alt: "Document management including upload and processing status",
-            details: [
-              { shot: "documents-folders", caption: "Browse shared folders" },
-              { shot: "documents-upload", caption: "Upload to the selected folder" },
-              { shot: "documents-status", caption: "Document processing status" },
-            ],
           },
         },
         {
@@ -398,10 +333,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "workspaces",
             alt: "Workspaces with member and selection management",
-            details: [
-              { shot: "workspaces-list", caption: "Select a workspace" },
-              { shot: "workspaces-invite", caption: "Invite a member and assign a role" },
-            ],
           },
         },
         {
@@ -415,11 +346,6 @@ export const COPY: Record<Lang, Copy> = {
           gallery: {
             shot: "faq",
             alt: "FAQ candidates and human review workflow",
-            details: [
-              { shot: "faq-candidates", caption: "Browse FAQ candidates" },
-              { shot: "faq-review", caption: "Review a candidate" },
-              { shot: "faq-editor", caption: "Open the feedback editor" },
-            ],
           },
         },
       ],
@@ -446,10 +372,6 @@ export const COPY: Record<Lang, Copy> = {
       gallery: {
         shot: "help",
         alt: "Built-in WholeInOne user guide and help navigation",
-        details: [
-          { shot: "help-topics", caption: "Browse help topics" },
-          { shot: "help-guide", caption: "Read guidance inside the app" },
-        ],
       },
     },
     deployment: {
@@ -494,6 +416,6 @@ export const COPY: Record<Lang, Copy> = {
       ],
     },
     closing: { title: "Make your knowledge work for you.", body: "WholeInOne — Your Knowledge. Your AI.", cta: "Explore product" },
-    footer: "© WholeInOne. All rights reserved.",
+    footer: "© 2026 WholeInOne. All rights reserved.",
   },
 };

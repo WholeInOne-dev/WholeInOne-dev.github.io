@@ -1,6 +1,6 @@
 ---
-// A product screenshot. Wide screens show the full capture. Narrow screens show the close-up crops instead, because the full
-// capture is unreadable at that width. Every image opens at full size in the lightbox of the page.
+// A product screenshot. Every width shows the full capture at its own aspect ratio, and a click opens it at full size in the
+// lightbox of the page.
 import { getImage, Picture } from "astro:assets";
 import type { Gallery } from "../copy.ts";
 import { shot } from "../shots.ts";
@@ -8,55 +8,22 @@ import { shot } from "../shots.ts";
 interface Props {
   gallery: Gallery;
   enlarge: string;
-  mobileView: string;
-  fullShot: string;
   /** The first screenshot of the page loads at once; the others load when they come near the viewport. */
   eager?: boolean;
 }
 
-const { gallery, enlarge, mobileView, fullShot, eager = false } = Astro.props;
+const { gallery, enlarge, eager = false } = Astro.props;
 const image = shot(gallery.shot);
 const full = await getImage({ src: image, format: "webp" });
-const details = await Promise.all(
-  gallery.details.map(async (detail) => {
-    const src = shot(detail.shot);
-    return { ...detail, src, full: (await getImage({ src, format: "webp" })).src };
-  }),
-);
-const formats = ["avif", "webp"] as const;
 ---
-<div class="responsive-shot">
-  <button type="button" class="shot desktop-shot" aria-label={enlarge} data-full={full.src} data-alt={gallery.alt}>
-    <Picture
-      src={image}
-      alt={gallery.alt}
-      formats={formats}
-      widths={[720, 1280, image.width]}
-      sizes="(min-width: 1101px) 700px, 100vw"
-      loading={eager ? "eager" : "lazy"}
-      fetchpriority={eager ? "high" : "auto"}
-    />
-  </button>
-  <div class="mobile-shots">
-    <p class="mobile-view-label">{mobileView}</p>
-    {
-      details.map((detail, index) => (
-        <figure class="mobile-panel">
-          <figcaption>
-            <span class="detail-index" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span>{detail.caption}</span>
-            <span class="zoom-mark" aria-hidden="true">
-              ↗
-            </span>
-          </figcaption>
-          <button type="button" class="shot" aria-label={enlarge} data-full={detail.full} data-alt={detail.caption}>
-            <Picture src={detail.src} alt={detail.caption} formats={formats} loading="lazy" />
-          </button>
-        </figure>
-      ))
-    }
-    <button type="button" class="full-shot-link" data-full={full.src} data-alt={gallery.alt}>{fullShot}</button>
-  </div>
-</div>
+<button type="button" class="shot" aria-label={enlarge} data-full={full.src} data-alt={gallery.alt}>
+  <Picture
+    src={image}
+    alt={gallery.alt}
+    formats={["avif", "webp"]}
+    widths={[720, 1280, image.width]}
+    sizes="(min-width: 1101px) 700px, 100vw"
+    loading={eager ? "eager" : "lazy"}
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</button>

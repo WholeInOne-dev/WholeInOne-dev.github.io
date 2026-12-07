@@ -10,7 +10,6 @@ interface Props {
 const copy = COPY[Astro.props.lang];
 const other = COPY[Astro.props.lang === "en" ? "zh-TW" : "en"];
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
-const shotText = { enlarge: copy.ui.enlarge, mobileView: copy.ui.mobileView, fullShot: copy.ui.fullShot };
 const stepSymbols = ["⌕", "▤", "✓"];
 const number = (index: number) => String(index + 1).padStart(2, "0");
 ---
@@ -48,7 +47,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
         <a class="language" href={copy.switchTo} hreflang={other.htmlLang} lang={other.htmlLang} aria-label={copy.switchAria}
           >{copy.switchLabel}</a
         >
-        <a class="nav-cta" href="#product">{copy.nav.cta} ↗</a>
+        <a class="nav-cta" href="#product">{copy.nav.cta}</a>
       </div>
     </header>
 
@@ -64,10 +63,9 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
             <p class="hero-lead">{copy.hero.lead}</p>
             <p class="hero-detail">{copy.hero.detail}</p>
             <div class="hero-actions">
-              <a class="button yellow" href="#how">{copy.hero.primary} <span class="arrow">↗</span></a>
-              <a class="button ghost" href="#product">{copy.hero.secondary} <span class="arrow">↗</span></a>
+              <a class="button yellow" href="#how">{copy.hero.primary}</a>
+              <a class="button ghost" href="#product">{copy.hero.secondary}</a>
             </div>
-            <div class="hero-pills">{copy.hero.pills.map((pill) => <span>{pill}</span>)}</div>
           </div>
           <div class="hero-visual">
             <div class="browser">
@@ -76,12 +74,13 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
                 <span class="browser-label">{copy.hero.browserLabel}</span>
                 <span class="live-label"><i></i>{copy.hero.browserNote}</span>
               </div>
-              <Shot gallery={copy.hero.gallery} {...shotText} eager />
+              <Shot gallery={copy.hero.gallery} enlarge={copy.ui.enlarge} eager />
             </div>
             <div class="hero-note">
               <span class="note-icon" aria-hidden="true">✓</span>
               <div>
-                <strong>{copy.hero.noteTitle}</strong>
+                <strong class="flow-wide">{copy.hero.noteTitle}</strong>
+                <strong class="flow-narrow">{copy.hero.noteTitleNarrow}</strong>
                 <p>{copy.hero.noteBody}</p>
               </div>
             </div>
@@ -142,8 +141,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
                     </ul>
                   </div>
                   <div class="feature-visual">
-                    <Shot gallery={feature.gallery} {...shotText} />
-                    <p class="shot-caption">{copy.ui.sampleData}</p>
+                    <Shot gallery={feature.gallery} enlarge={copy.ui.enlarge} />
                   </div>
                 </article>
               ))
@@ -199,8 +197,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
               }
             </div>
             <div class="support-visual">
-              <Shot gallery={copy.support.gallery} {...shotText} />
-              <p class="shot-caption">{copy.ui.guideShot}</p>
+              <Shot gallery={copy.support.gallery} enlarge={copy.ui.enlarge} />
             </div>
           </article>
         </div>
@@ -278,7 +275,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
             <h2>{copy.closing.title}</h2>
             <p>{copy.closing.body}</p>
           </div>
-          <a class="button yellow" href="#product">{copy.closing.cta} <span class="arrow">↗</span></a>
+          <a class="button yellow" href="#product">{copy.closing.cta}</a>
         </div>
       </section>
     </main>
@@ -528,7 +525,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
     min-height: 46px;
     padding: 13px 17px;
     border-radius: 8px;
@@ -552,25 +548,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
   .ghost:hover {
     background: #1a3850;
-  }
-
-  .arrow {
-    font-size: 15px;
-  }
-
-  .hero-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 23px;
-    color: #c5d9e7;
-    font-size: 12px;
-  }
-
-  .hero-pills span {
-    padding: 5px 10px;
-    border: 1px solid #365065;
-    border-radius: 20px;
   }
 
   .hero-visual {
@@ -692,11 +669,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
   /* Screenshots */
 
-  .responsive-shot {
-    min-width: 0;
-    max-width: 100%;
-  }
-
   .shot {
     display: block;
     width: 100%;
@@ -713,15 +685,10 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     height: auto;
   }
 
-  .mobile-shots {
-    display: none;
-  }
+  /* The hero note writes the steps with arrows on wide screens and as a plain list on narrow screens. */
 
-  .shot-caption {
-    margin-top: 8px;
-    color: #647888;
-    font-size: 11px;
-    text-align: right;
+  .flow-narrow {
+    display: none;
   }
 
   /* Sections */
@@ -919,8 +886,8 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     background: #eaf1f7;
   }
 
-  .feature-visual .desktop-shot,
-  .support-visual .desktop-shot {
+  .feature-visual .shot,
+  .support-visual .shot {
     border: 1px solid #d2dde7;
     border-radius: 8px;
   }
@@ -1251,95 +1218,12 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       grid-column: auto;
     }
 
-    .responsive-shot > .desktop-shot {
+    .flow-wide {
       display: none;
     }
 
-    .mobile-shots {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 14px;
-    }
-
-    .mobile-view-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1.4;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-    }
-
-    .mobile-panel {
-      width: 100%;
-      min-width: 0;
-      margin: 0;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      background: #fff;
-    }
-
-    .mobile-panel figcaption {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 46px;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 14px;
-      line-height: 1.3;
-    }
-
-    .detail-index {
-      display: inline-flex;
-      flex: none;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      background: #e1f1fc;
-      color: var(--blue);
-      font-size: 11px;
-    }
-
-    .zoom-mark {
-      flex: none;
-      margin-left: auto;
-      color: var(--blue);
-      font-size: 15px;
-    }
-
-    .mobile-panel .shot {
-      background: #fff;
-    }
-
-    .mobile-panel .shot img {
-      object-fit: contain;
-    }
-
-    .full-shot-link {
-      display: inline-flex;
-      align-items: center;
-      align-self: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 9px 15px;
-      border: 1px solid #cddfea;
-      border-radius: 8px;
-      background: #fff;
-      color: #0668a7;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .browser .mobile-shots {
-      padding: 10px;
+    .flow-narrow {
+      display: inline;
     }
 
     .feature-visual,
@@ -1348,17 +1232,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       border: 0;
       border-radius: 0;
       background: transparent;
-    }
-
-    .feature-visual .mobile-shots,
-    .support-visual .mobile-shots {
-      max-width: 600px;
-      margin: auto;
-    }
-
-    .shot-caption {
-      margin-top: 6px;
-      text-align: center;
     }
 
     .deployment-grid {
@@ -1496,19 +1369,9 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     }
 
     .button {
-      gap: 5px;
       min-height: 42px;
       padding: 11px 12px;
       font-size: 12px;
-    }
-
-    .hero-pills {
-      gap: 5px;
-      font-size: 11px;
-    }
-
-    .hero-pills span {
-      padding: 4px 7px;
     }
 
     .hero-visual {
@@ -1525,25 +1388,6 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
     .live-label {
       display: none;
-    }
-
-    .browser .mobile-shots {
-      gap: 8px;
-      padding: 0;
-    }
-
-    .browser .mobile-view-label {
-      padding: 8px 10px 0;
-    }
-
-    .browser .mobile-panel {
-      border-right: 0;
-      border-left: 0;
-      border-radius: 0;
-    }
-
-    .browser .full-shot-link {
-      margin-bottom: 8px;
     }
 
     .hero-note {
@@ -1639,31 +1483,10 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       font-size: 14px;
     }
 
-    .feature-visual,
-    .support-visual {
-      padding: 0 0 14px;
-    }
-
-    .feature-visual .mobile-shots,
-    .support-visual .mobile-shots {
-      gap: 12px;
-    }
-
-    .feature-visual .mobile-view-label,
-    .support-visual .mobile-view-label {
-      padding: 0 18px;
-    }
-
-    .feature-visual .mobile-panel,
-    .support-visual .mobile-panel {
-      border-right: 0;
-      border-left: 0;
+    .feature-visual .shot,
+    .support-visual .shot {
+      border: 0;
       border-radius: 0;
-    }
-
-    .feature-visual .mobile-panel figcaption,
-    .support-visual .mobile-panel figcaption {
-      padding: 10px 15px;
     }
 
     .module-copy {
