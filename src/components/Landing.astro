@@ -1,6 +1,7 @@
 ---
 import { COPY, type Lang } from "../copy.ts";
 import Logo from "./Logo.astro";
+import Shot from "./Shot.astro";
 
 interface Props {
   lang: Lang;
@@ -9,6 +10,9 @@ interface Props {
 const copy = COPY[Astro.props.lang];
 const other = COPY[Astro.props.lang === "en" ? "zh-TW" : "en"];
 const site = Astro.site?.href.replace(/\/$/, "") ?? "";
+const shotText = { enlarge: copy.ui.enlarge, mobileView: copy.ui.mobileView, fullShot: copy.ui.fullShot };
+const stepSymbols = ["⌕", "▤", "✓"];
+const number = (index: number) => String(index + 1).padStart(2, "0");
 ---
 <!doctype html>
 <html lang={copy.htmlLang}>
@@ -17,7 +21,7 @@ const site = Astro.site?.href.replace(/\/$/, "") ?? "";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{copy.title}</title>
     <meta name="description" content={copy.description} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={`${site}${copy.path}`} />
     <link rel="alternate" hreflang={copy.htmlLang} href={`${site}${copy.path}`} />
@@ -31,210 +35,1713 @@ const site = Astro.site?.href.replace(/\/$/, "") ?? "";
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <header class="bar">
-      <a class="brand" href={copy.path}><Logo label={copy.logoLabel} /></a>
-      <a class="lang" href={copy.switchTo} hreflang={other.htmlLang} lang={other.htmlLang}>{copy.switchLabel}</a>
+    <header id="top">
+      <div class="wrap nav">
+        <a class="brand" href="#top"><Logo label={copy.logoLabel} /></a>
+        <nav aria-label={copy.nav.label}>
+          <a href="#how">{copy.nav.how}</a>
+          <a href="#product">{copy.nav.product}</a>
+          <a href="#administration">{copy.nav.administration}</a>
+          <a href="#support">{copy.nav.support}</a>
+          <a href="#deployment">{copy.nav.deployment}</a>
+        </nav>
+        <a class="language" href={copy.switchTo} hreflang={other.htmlLang} lang={other.htmlLang} aria-label={copy.switchAria}
+          >{copy.switchLabel}</a
+        >
+        <a class="nav-cta" href="#product">{copy.nav.cta} ↗</a>
+      </div>
     </header>
 
     <main>
       <section class="hero">
-        <h1>{copy.headline}</h1>
-        <p class="lead">{copy.lead}</p>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="hero-label"><span class="signal"></span>{copy.hero.label}</p>
+            <h1>
+              <span class="hero-line">{copy.hero.lines[0]}</span>
+              <span class="hero-line accent">{copy.hero.lines[1]}</span>
+            </h1>
+            <p class="hero-lead">{copy.hero.lead}</p>
+            <p class="hero-detail">{copy.hero.detail}</p>
+            <div class="hero-actions">
+              <a class="button yellow" href="#how">{copy.hero.primary} <span class="arrow">↗</span></a>
+              <a class="button ghost" href="#product">{copy.hero.secondary} <span class="arrow">↗</span></a>
+            </div>
+            <div class="hero-pills">{copy.hero.pills.map((pill) => <span>{pill}</span>)}</div>
+          </div>
+          <div class="hero-visual">
+            <div class="browser">
+              <div class="browser-bar">
+                <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="browser-label">{copy.hero.browserLabel}</span>
+                <span class="live-label"><i></i>{copy.hero.browserNote}</span>
+              </div>
+              <Shot gallery={copy.hero.gallery} {...shotText} eager />
+            </div>
+            <div class="hero-note">
+              <span class="note-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>{copy.hero.noteTitle}</strong>
+                <p>{copy.hero.noteBody}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap hero-foot">
+          <span class="micro">{copy.hero.footLabel}</span>
+          <span class="foot-line"></span>
+          <span>{copy.hero.footText}</span>
+        </div>
       </section>
 
-      <section class="flow" aria-labelledby="flow-title">
-        <h2 id="flow-title">{copy.flowTitle}</h2>
-        <ol>
-          {
-            copy.flow.map((step) => (
-              <li>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))
-          }
-        </ol>
+      <section class="section how" id="how">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.how.eyebrow}</p>
+            <h2>{copy.how.title}</h2>
+            <p class="intro">{copy.how.intro}</p>
+          </div>
+          <ol class="steps">
+            {
+              copy.how.steps.map((step, index) => (
+                <li class="step">
+                  <div class="step-top">
+                    <span class="step-symbol" aria-hidden="true">
+                      {stepSymbols[index]}
+                    </span>
+                    <span class="step-no">{number(index)}</span>
+                  </div>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
       </section>
 
-      <section class="features" aria-labelledby="features-title">
-        <h2 id="features-title">{copy.featuresTitle}</h2>
-        <ul>
-          {
-            copy.features.map((feature) => (
-              <li>
-                <h3>{feature.title}</h3>
-                <p>{feature.body}</p>
-              </li>
-            ))
-          }
-        </ul>
+      <section class="section product" id="product">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.product.eyebrow}</p>
+            <h2>{copy.product.title}</h2>
+            <p class="intro">{copy.product.intro}</p>
+          </div>
+          <div class="features">
+            {
+              copy.product.features.map((feature, index) => (
+                <article class="feature-card">
+                  <div class="feature-copy">
+                    <div class="feature-num">{number(index)}</div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.body}</p>
+                    <ul>
+                      {feature.points.map((point) => (
+                        <li>{point}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="feature-visual">
+                    <Shot gallery={feature.gallery} {...shotText} />
+                    <p class="shot-caption">{copy.ui.sampleData}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section modules" id="administration">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.administration.eyebrow}</p>
+            <h2>{copy.administration.title}</h2>
+            <p class="intro">{copy.administration.intro}</p>
+          </div>
+          <div class="modules-grid">
+            {
+              copy.administration.modules.map((module, index) => (
+                <article class="module-card">
+                  <span class="admin-num">{number(index)}</span>
+                  <div class="module-copy">
+                    <h3>{module.title}</h3>
+                    <p>{module.body}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section support" id="support">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.support.eyebrow}</p>
+            <h2>{copy.support.title}</h2>
+            <p class="intro">{copy.support.intro}</p>
+          </div>
+          <article class="support-row">
+            <div class="support-copy">
+              {
+                copy.support.items.map((item) => (
+                  <div class="support-item">
+                    <span class="support-mark" aria-hidden="true">
+                      ✓
+                    </span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+            <div class="support-visual">
+              <Shot gallery={copy.support.gallery} {...shotText} />
+              <p class="shot-caption">{copy.ui.guideShot}</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section deployment" id="deployment">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.deployment.eyebrow}</p>
+            <h2>{copy.deployment.title}</h2>
+            <p class="intro">{copy.deployment.intro}</p>
+          </div>
+          <div class="deployment-grid">
+            {
+              copy.deployment.cards.map((card, index) => (
+                <article class="deploy-card">
+                  <span class="deploy-num">{number(index)}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section next-section" id="roadmap">
+        <div class="wrap">
+          <div class="next-card">
+            <span class="planned-badge">{copy.roadmap.badge}</span>
+            <div class="section-heading">
+              <h2>{copy.roadmap.title}</h2>
+              <p class="intro">{copy.roadmap.intro}</p>
+            </div>
+            <div class="next-grid">
+              {
+                copy.roadmap.items.map((item) => (
+                  <article class="next-item">
+                    <span class="next-dot" aria-hidden="true" />
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.body}</p>
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section audiences">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.audiences.eyebrow}</p>
+            <h2>{copy.audiences.title}</h2>
+            <p class="intro">{copy.audiences.intro}</p>
+          </div>
+          <div class="audience-grid">
+            {
+              copy.audiences.items.map((item) => (
+                <article>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <div class="wrap final-inner">
+          <div>
+            <h2>{copy.closing.title}</h2>
+            <p>{copy.closing.body}</p>
+          </div>
+          <a class="button yellow" href="#product">{copy.closing.cta} <span class="arrow">↗</span></a>
+        </div>
       </section>
     </main>
 
-    <footer>{copy.footer}</footer>
+    <footer>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top"><Logo label={copy.logoLabel} /></a>
+        <p>{copy.footer}</p>
+        <a href="#top">{copy.ui.backToTop}</a>
+      </div>
+    </footer>
+
+    <dialog id="lightbox">
+      <button type="button" id="lightbox-close" aria-label={copy.ui.close}>×</button>
+      <img id="lightbox-image" alt="" />
+    </dialog>
+
+    <script>
+      // Every screenshot control names its full-size image in data-full; the lightbox shows that image.
+      const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+      const image = document.querySelector<HTMLImageElement>("#lightbox-image");
+      if (dialog && image) {
+        for (const control of document.querySelectorAll<HTMLElement>("[data-full]")) {
+          control.addEventListener("click", () => {
+            image.src = control.dataset.full ?? "";
+            image.alt = control.dataset.alt ?? "";
+            dialog.showModal();
+          });
+        }
+        document.querySelector("#lightbox-close")?.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      }
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    color-scheme: light dark;
-    --yellow: #feb801;
-    --blue: #1598fe;
-    --navy: #042342;
-    --bg: light-dark(#f7f9fc, #07121f);
-    --panel: light-dark(#ffffff, #0d1d31);
-    --text: light-dark(#042342, #e8eef6);
-    --muted: light-dark(#4a5d74, #a9b8ca);
-    --border: light-dark(#e3e9f1, #1d3049);
-    --focus: light-dark(#0b6fd1, #6cbcff);
-    font-family:
-      ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-    line-height: 1.65;
-    background: var(--bg);
-    color: var(--text);
+    color-scheme: light;
+    --navy: #08243c;
+    --deep: #061b30;
+    --blue: #0879c6;
+    --sky: #149df3;
+    --gold: #ffb800;
+    --ink: #122d43;
+    --muted: #516476;
+    --border: #dce6ee;
+    --paper: #f4f8fb;
   }
 
   * {
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
+    margin: 0;
+    font-family: Arial, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
     margin: 0;
   }
 
-  a:focus-visible {
-    outline: 3px solid var(--focus);
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #159af2;
     outline-offset: 3px;
-    border-radius: 6px;
   }
 
-  .bar,
-  main,
-  footer {
-    width: min(1080px, 100% - 40px);
-    margin-inline: auto;
+  .wrap {
+    width: min(1200px, calc(100% - 80px));
+    margin: auto;
   }
 
-  .bar {
+  /* Header */
+
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 24px;
+    gap: 18px;
+    height: 78px;
   }
 
   .brand {
-    display: block;
-    color: var(--text);
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--navy);
   }
 
   .logo {
     display: block;
-    width: clamp(150px, 30vw, 200px);
+    width: 190px;
     height: auto;
   }
 
-  .lang {
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    color: var(--text);
+  .nav nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-left: auto;
     font-size: 14px;
-    text-decoration: none;
+    font-weight: 700;
   }
 
-  .lang:hover {
+  .nav nav a:hover {
+    color: var(--blue);
+  }
+
+  .language {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .language:hover {
     border-color: var(--blue);
   }
 
+  .nav-cta {
+    padding: 11px 16px;
+    border-radius: 7px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+
   .hero {
-    padding-block: clamp(48px, 10vw, 112px) clamp(40px, 7vw, 80px);
-    max-width: 760px;
+    padding: 72px 0 25px;
+    background: var(--deep);
+    color: #fff;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+    min-height: 440px;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    min-width: 0;
+  }
+
+  .hero-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: #a9cfeb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .signal {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
   }
 
   h1 {
-    margin: 0 0 20px;
-    font-size: clamp(32px, 5.5vw, 54px);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+    font-size: clamp(42px, 4.6vw, 68px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -3px;
   }
 
-  .lead {
-    margin: 0;
+  .hero-line {
+    display: block;
+  }
+
+  .accent {
+    margin-bottom: 24px;
+    color: var(--gold);
+  }
+
+  .hero-lead {
+    max-width: 490px;
+    color: #e4f1fa;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .hero-detail {
+    max-width: 490px;
+    margin: 16px 0 26px;
+    color: #b5c7d5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 46px;
+    padding: 13px 17px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .yellow {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  .yellow:hover {
+    background: #ffcf47;
+  }
+
+  .ghost {
+    border: 1px solid #496177;
+    color: #fff;
+  }
+
+  .ghost:hover {
+    background: #1a3850;
+  }
+
+  .arrow {
+    font-size: 15px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 23px;
+    color: #c5d9e7;
+    font-size: 12px;
+  }
+
+  .hero-pills span {
+    padding: 5px 10px;
+    border: 1px solid #365065;
+    border-radius: 20px;
+  }
+
+  .hero-visual {
+    padding: 22px;
+    border: 1px solid #25516e;
+    border-radius: 18px;
+    background: #0d3451;
+  }
+
+  .browser {
+    overflow: hidden;
+    border: 1px solid #416580;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 42px;
+    padding: 0 12px;
+    background: #f5f8fb;
+    color: #243e55;
+    font-size: 12px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .dots i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b7c5d0;
+  }
+
+  .dots i:first-child {
+    background: var(--gold);
+  }
+
+  .browser-label {
+    font-weight: 700;
+  }
+
+  .live-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    color: #526476;
+    font-size: 10px;
+  }
+
+  .live-label i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1b9f70;
+  }
+
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 14px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .note-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #e0f1ff;
+    color: #046cae;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .hero-note strong {
+    font-size: 15px;
+  }
+
+  .hero-note p {
     color: var(--muted);
-    font-size: clamp(17px, 2.2vw, 20px);
+    font-size: 12px;
   }
 
-  h2 {
-    margin: 0 0 20px;
-    font-size: 24px;
+  .hero-foot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 42px;
+    color: #9eb9cc;
+    font-size: 12px;
   }
 
-  h3 {
-    margin: 0 0 8px;
-    font-size: 18px;
+  .micro {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
   }
 
-  section p {
-    margin: 0;
+  .foot-line {
+    flex: 1;
+    height: 1px;
+    background: #304c62;
+  }
+
+  /* Screenshots */
+
+  .responsive-shot {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    text-align: left;
+  }
+
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mobile-shots {
+    display: none;
+  }
+
+  .shot-caption {
+    margin-top: 8px;
+    color: #647888;
+    font-size: 11px;
+    text-align: right;
+  }
+
+  /* Sections */
+
+  .section {
+    padding: 76px 0;
+  }
+
+  .section-heading {
+    max-width: 870px;
+    margin-bottom: 34px;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+  }
+
+  .section h2,
+  .final-cta h2 {
+    margin-bottom: 15px;
+    font-size: 40px;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+  }
+
+  .intro {
+    max-width: 775px;
     color: var(--muted);
+    font-size: 17px;
   }
 
-  .flow,
-  .features {
-    padding-block: 32px;
-  }
-
-  .flow ol,
-  .features ul {
+  .steps {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .flow ol {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    counter-reset: step;
-  }
-
-  .features ul {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  }
-
-  .flow li,
-  .features li {
-    padding: 24px;
+  .step {
+    padding: 23px 25px 25px;
     border: 1px solid var(--border);
-    border-radius: 14px;
-    background: var(--panel);
+    border-radius: 13px;
+    background: #fff;
   }
 
-  .flow li {
-    counter-increment: step;
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
   }
 
-  .flow li::before {
-    content: counter(step);
+  .step-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    background: #e7f3fd;
+    color: var(--blue);
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .step-no {
+    color: #637986;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .step h3 {
+    margin-bottom: 7px;
+    font-size: 21px;
+    letter-spacing: -0.35px;
+  }
+
+  .step p,
+  .audience-grid p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Product: one feature per row, with the screenshot on alternating sides. */
+
+  .product,
+  .support,
+  .next-section {
+    background: var(--paper);
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .feature-card {
     display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    margin-bottom: 14px;
-    border-radius: 50%;
-    background: var(--yellow);
-    color: var(--navy);
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.33fr);
+    align-items: center;
+    gap: 38px;
+    min-height: 348px;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .feature-card:nth-child(even) {
+    grid-template-columns: minmax(0, 1.33fr) minmax(0, 0.87fr);
+  }
+
+  .feature-card:nth-child(even) .feature-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .feature-card:nth-child(even) .feature-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .feature-copy {
+    min-width: 0;
+    padding: 16px 8px;
+  }
+
+  .feature-num,
+  .admin-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 35px;
+    border-radius: 6px;
+    background: #e6f2fd;
+    color: var(--blue);
+    font-size: 12px;
     font-weight: 700;
   }
 
-  .features li {
-    border-top: 4px solid var(--blue);
+  .feature-num {
+    margin-bottom: 18px;
   }
 
-  footer {
-    padding-block: 48px 40px;
+  .feature-card h3 {
+    margin-bottom: 14px;
+    font-size: 30px;
+    line-height: 1.13;
+    letter-spacing: -0.75px;
+  }
+
+  .feature-card p {
     color: var(--muted);
-    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .feature-card ul {
+    margin: 21px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .feature-card li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 9px;
+    color: #344d62;
+    font-size: 15px;
+  }
+
+  .feature-card li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .feature-visual,
+  .support-visual {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #eaf1f7;
+  }
+
+  .feature-visual .desktop-shot,
+  .support-visual .desktop-shot {
+    border: 1px solid #d2dde7;
+    border-radius: 8px;
+  }
+
+  /* Administration */
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .module-card {
+    min-width: 0;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .admin-num {
+    display: inline-flex;
+    width: 40px;
+    font-size: 13px;
+  }
+
+  .module-copy {
+    padding-top: 18px;
+  }
+
+  .module-copy h3 {
+    margin-bottom: 5px;
+    font-size: 23px;
+  }
+
+  .module-copy p {
+    color: var(--muted);
+  }
+
+  /* Support */
+
+  .support-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+    align-items: center;
+    gap: 40px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .support-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 8px;
+  }
+
+  .support-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .support-mark {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    border-radius: 7px;
+    background: #e6f2fd;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  .support-item h3 {
+    margin-bottom: 5px;
+    font-size: 19px;
+  }
+
+  .support-item p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Deployment */
+
+  .deployment {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .deployment .eyebrow {
+    color: #70c8ff;
+  }
+
+  .deployment .intro {
+    color: #bcd0df;
+  }
+
+  .deployment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .deploy-card {
+    padding: 24px;
+    border: 1px solid #2e546c;
+    border-radius: 11px;
+    background: #12354e;
+  }
+
+  .deploy-num {
+    display: block;
+    margin-bottom: 14px;
+    color: #ffc438;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .deploy-card h3 {
+    margin-bottom: 9px;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .deploy-card p {
+    color: #c2d6e4;
+    font-size: 15px;
+  }
+
+  /* Roadmap */
+
+  .next-card {
+    padding: 38px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .planned-badge {
+    display: inline-flex;
+    margin-bottom: 16px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: #fff2ce;
+    color: #805800;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .next-card .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .next-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+
+  .next-dot {
+    flex: none;
+    width: 11px;
+    height: 11px;
+    margin-top: 7px;
+    border-radius: 4px;
+    background: var(--sky);
+  }
+
+  .next-item h3 {
+    margin-bottom: 5px;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  .next-item p {
+    color: var(--muted);
+  }
+
+  /* Audiences, closing call and footer */
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .audience-grid article {
+    padding: 20px;
+    border-left: 3px solid #139bf4;
+    border-radius: 4px 9px 9px 4px;
+    background: var(--paper);
+  }
+
+  .audience-grid h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+  }
+
+  .final-cta {
+    padding: 36px 0;
+    background: #e4f2fc;
+  }
+
+  .final-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .final-cta h2 {
+    margin-bottom: 6px;
+    font-size: 32px;
+  }
+
+  .final-cta p {
+    color: var(--muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 26px 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .footer-inner .logo {
+    width: 155px;
+  }
+
+  /* Lightbox */
+
+  dialog {
+    max-width: min(95vw, 1400px);
+    overflow: auto;
+    padding: 36px 12px 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  dialog::backdrop {
+    background: #061b30d9;
+  }
+
+  dialog img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  #lightbox-close {
+    position: absolute;
+    top: 2px;
+    right: 9px;
+    border: 0;
+    background: #fff;
+    color: var(--ink);
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  /* Traditional Chinese needs less negative tracking than Latin text. */
+
+  :root:lang(zh) h1 {
+    font-size: clamp(39px, 4.3vw, 65px);
+    letter-spacing: -1px;
+  }
+
+  :root:lang(zh) .section h2 {
+    letter-spacing: 0;
+  }
+
+  :root:lang(zh) .hero-label,
+  :root:lang(zh) .eyebrow {
+    letter-spacing: 1px;
+  }
+
+  /* Up to 1100 px wide: one column, and close-up crops in place of the full screenshots. */
+
+  @media (max-width: 1100px) {
+    .nav {
+      gap: 11px;
+    }
+
+    .nav nav {
+      display: none;
+    }
+
+    .language {
+      margin-left: auto;
+    }
+
+    .nav-cta {
+      padding: 9px 11px;
+    }
+
+    .hero-grid,
+    .feature-card,
+    .feature-card:nth-child(even),
+    .support-row {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .feature-card:nth-child(even) .feature-copy,
+    .feature-card:nth-child(even) .feature-visual {
+      grid-row: auto;
+      grid-column: auto;
+    }
+
+    .responsive-shot > .desktop-shot {
+      display: none;
+    }
+
+    .mobile-shots {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+    }
+
+    .mobile-view-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .mobile-panel {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .mobile-panel figcaption {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .detail-index {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      background: #e1f1fc;
+      color: var(--blue);
+      font-size: 11px;
+    }
+
+    .zoom-mark {
+      flex: none;
+      margin-left: auto;
+      color: var(--blue);
+      font-size: 15px;
+    }
+
+    .mobile-panel .shot {
+      background: #fff;
+    }
+
+    .mobile-panel .shot img {
+      object-fit: contain;
+    }
+
+    .full-shot-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid #cddfea;
+      border-radius: 8px;
+      background: #fff;
+      color: #0668a7;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .browser .mobile-shots {
+      padding: 10px;
+    }
+
+    .feature-visual,
+    .support-visual {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .feature-visual .mobile-shots,
+    .support-visual .mobile-shots {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .shot-caption {
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .deployment-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .wrap {
+      width: calc(100% - 40px);
+    }
+
+    .hero {
+      padding-top: 45px;
+    }
+
+    .hero-grid {
+      gap: 32px;
+    }
+
+    h1 {
+      font-size: 58px;
+    }
+
+    .hero-lead,
+    .hero-detail {
+      max-width: 650px;
+    }
+
+    .hero-foot {
+      margin-top: 28px;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section h2 {
+      font-size: 35px;
+    }
+
+    .step,
+    .deploy-card {
+      padding: 18px;
+    }
+
+    .features {
+      gap: 22px;
+    }
+
+    .feature-card,
+    .feature-card:nth-child(even) {
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .feature-copy {
+      padding: 10px 5px;
+    }
+
+    .feature-card h3 {
+      font-size: 25px;
+    }
+
+    .modules-grid {
+      gap: 12px;
+    }
+
+    .module-card {
+      padding: 20px;
+    }
+
+    .support-row {
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .next-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .wrap {
+      width: calc(100% - 32px);
+    }
+
+    .product .wrap,
+    .support .wrap {
+      width: calc(100% - 24px);
+    }
+
+    .nav {
+      height: 64px;
+    }
+
+    .logo {
+      width: 145px;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .hero {
+      padding-top: 34px;
+    }
+
+    .hero-label {
+      margin-bottom: 19px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 11.8vw, 49px);
+      letter-spacing: -2.5px;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+    }
+
+    .hero-detail {
+      margin: 12px 0 20px;
+      font-size: 15px;
+    }
+
+    .hero-actions {
+      gap: 8px;
+    }
+
+    .hero-actions .button {
+      max-width: 100%;
+    }
+
+    .button {
+      gap: 5px;
+      min-height: 42px;
+      padding: 11px 12px;
+      font-size: 12px;
+    }
+
+    .hero-pills {
+      gap: 5px;
+      font-size: 11px;
+    }
+
+    .hero-pills span {
+      padding: 4px 7px;
+    }
+
+    .hero-visual {
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .browser-bar {
+      gap: 6px;
+      height: 32px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .live-label {
+      display: none;
+    }
+
+    .browser .mobile-shots {
+      gap: 8px;
+      padding: 0;
+    }
+
+    .browser .mobile-view-label {
+      padding: 8px 10px 0;
+    }
+
+    .browser .mobile-panel {
+      border-right: 0;
+      border-left: 0;
+      border-radius: 0;
+    }
+
+    .browser .full-shot-link {
+      margin-bottom: 8px;
+    }
+
+    .hero-note {
+      gap: 8px;
+      margin-top: 9px;
+      padding: 11px;
+    }
+
+    .hero-note strong {
+      font-size: 13px;
+    }
+
+    .hero-note p {
+      font-size: 11px;
+    }
+
+    .hero-foot {
+      display: none;
+    }
+
+    .section {
+      padding: 42px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 23px;
+    }
+
+    .product .section-heading,
+    .support .section-heading {
+      padding: 0 4px;
+    }
+
+    .section h2 {
+      font-size: 31px;
+      letter-spacing: -0.8px;
+    }
+
+    .intro {
+      font-size: 15px;
+    }
+
+    .steps,
+    .modules-grid,
+    .deployment-grid,
+    .audience-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .step {
+      padding: 19px;
+    }
+
+    .step-top {
+      margin-bottom: 9px;
+    }
+
+    .step h3 {
+      font-size: 19px;
+    }
+
+    .feature-card,
+    .feature-card:nth-child(even),
+    .support-row {
+      gap: 0;
+      padding: 0;
+      border-radius: 13px;
+    }
+
+    .feature-copy,
+    .support-copy {
+      padding: 20px 18px 16px;
+    }
+
+    .feature-num {
+      margin-bottom: 13px;
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+    }
+
+    .feature-card ul {
+      margin-top: 15px;
+    }
+
+    .feature-card li {
+      font-size: 14px;
+    }
+
+    .feature-visual,
+    .support-visual {
+      padding: 0 0 14px;
+    }
+
+    .feature-visual .mobile-shots,
+    .support-visual .mobile-shots {
+      gap: 12px;
+    }
+
+    .feature-visual .mobile-view-label,
+    .support-visual .mobile-view-label {
+      padding: 0 18px;
+    }
+
+    .feature-visual .mobile-panel,
+    .support-visual .mobile-panel {
+      border-right: 0;
+      border-left: 0;
+      border-radius: 0;
+    }
+
+    .feature-visual .mobile-panel figcaption,
+    .support-visual .mobile-panel figcaption {
+      padding: 10px 15px;
+    }
+
+    .module-copy {
+      padding-top: 14px;
+    }
+
+    .module-copy h3 {
+      font-size: 21px;
+    }
+
+    .module-copy p {
+      font-size: 15px;
+    }
+
+    .next-card {
+      padding: 20px;
+    }
+
+    .next-item {
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .next-item h3 {
+      font-size: 17px;
+    }
+
+    .next-item p {
+      font-size: 15px;
+    }
+
+    .final-inner {
+      display: block;
+    }
+
+    .final-inner .button {
+      margin-top: 17px;
+    }
+
+    .final-cta h2 {
+      font-size: 27px;
+    }
+
+    .footer-inner {
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .footer-inner .logo {
+      width: 130px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .nav {
+      gap: 6px;
+    }
+
+    .logo {
+      width: 130px;
+    }
+
+    .language {
+      padding: 6px 8px;
+    }
+
+    .hero-label {
+      letter-spacing: 0.3px;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
   }
 </style>
