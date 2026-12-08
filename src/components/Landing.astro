@@ -226,12 +226,12 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
       <section class="section next-section" id="roadmap">
         <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.roadmap.eyebrow}</p>
+            <h2>{copy.roadmap.title}</h2>
+            <p class="intro">{copy.roadmap.intro}</p>
+          </div>
           <div class="next-card">
-            <span class="planned-badge">{copy.roadmap.badge}</span>
-            <div class="section-heading">
-              <h2>{copy.roadmap.title}</h2>
-              <p class="intro">{copy.roadmap.intro}</p>
-            </div>
             <div class="next-grid">
               {
                 copy.roadmap.items.map((item) => (
@@ -245,6 +245,48 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
                 ))
               }
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section integration" id="integration">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">{copy.integration.eyebrow}</p>
+            <h2>{copy.integration.title}</h2>
+            <p class="intro">{copy.integration.intro}</p>
+          </div>
+          <div class="integration-diagram">
+            <div class="integration-top"><h3>{copy.integration.diagramTitle}</h3></div>
+            <div class="integration-flow">
+              {copy.integration.stages.map((stage, index) => (
+                <article class={`integration-stage stage-${number(index)}`}>
+                  <span class="stage-num">{number(index)}</span>
+                  <h4>{stage.title}</h4>
+                  <p>{stage.body}</p>
+                </article>
+              ))}
+            </div>
+            <div class="integration-junction">
+              <span aria-hidden="true"></span><p>{copy.integration.access}</p><span aria-hidden="true"></span>
+            </div>
+            <div class="integration-systems">
+              {copy.integration.systems.map((system) => (
+                <article class="integration-system">
+                  <div class="system-heading"><span class="system-code">{system.code}</span><h4>{system.title}</h4></div>
+                  <div class="tool-example">
+                    <span class="tool-label">{copy.integration.triggerLabel}</span>
+                    <p>{system.question}</p>
+                    <code>{system.tool}</code>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div class="integration-return">
+              <span class="return-icon" aria-hidden="true">✓</span>
+              <div><h4>{copy.integration.result.title}</h4><p>{copy.integration.result.body}</p></div>
+            </div>
+            <p class="integration-foot">{copy.integration.note}</p>
           </div>
         </div>
       </section>
@@ -993,7 +1035,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
   .deployment-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -1026,26 +1068,12 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
   /* Roadmap */
 
   .next-card {
-    padding: 38px;
+    padding: 30px;
     border: 1px solid var(--border);
     border-radius: 18px;
     background: #fff;
   }
 
-  .planned-badge {
-    display: inline-flex;
-    margin-bottom: 16px;
-    padding: 6px 13px;
-    border-radius: 20px;
-    background: #fff2ce;
-    color: #805800;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .next-card .section-heading {
-    margin-bottom: 25px;
-  }
 
   .next-grid {
     display: grid;
@@ -1310,7 +1338,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     }
 
     .next-grid {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
@@ -1501,6 +1529,10 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
       font-size: 15px;
     }
 
+    .next-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     .next-card {
       padding: 20px;
     }
@@ -1566,5 +1598,320 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
     .hero-actions .button {
       width: 100%;
     }
+  }
+
+  /* System integration */
+
+  .integration {
+    background:#fff;
+  }
+
+  .integration-diagram {
+    border:1px solid var(--border);
+    border-radius:18px;
+    background:var(--paper);
+    padding:30px;
+  }
+
+  .integration-top {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+
+  .integration-top h3 {
+    font-size:20px;
+    line-height:1.3;
+  }
+
+  .integration-flow {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+  }
+
+  .integration-stage {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    background:#fff;
+    position:relative;
+    min-width:0;
+  }
+
+  .integration-stage:not(:last-child)::after {
+    content:"";
+    position:absolute;
+    top:50%;
+    left:100%;
+    width:25px;
+    height:2px;
+    background:#79b8df;
+  }
+
+  .integration-stage h4,.integration-system h4,.integration-return h4 {
+    margin:0;
+    color:var(--ink);
+    font-size:18px;
+    line-height:1.25;
+  }
+
+  .integration-stage p {
+    margin-top:8px;
+    font-size:15px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  .stage-num {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#e6f2fb;
+    color:var(--blue);
+    font-weight:bold;
+    font-size:12px;
+    border-radius:6px;
+    width:36px;
+    height:30px;
+    margin-bottom:12px;
+  }
+
+  .stage-01 {
+    background:var(--navy);
+    border-color:var(--navy);
+  }
+
+  .stage-01 h4 {
+    color:#fff;
+  }
+
+  .stage-01 p {
+    color:#c2d6e4;
+  }
+
+  .stage-01 .stage-num {
+    background:#204660;
+    color:#9dd9ff;
+  }
+
+  .stage-03 {
+    background:#edf8f5;
+    border-color:#c4e1d7;
+  }
+
+  .stage-03 .stage-num {
+    background:#d5eee4;
+    color:#166d52;
+  }
+
+  .integration-junction {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:24px 0 16px;
+    color:var(--blue);
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:.55px;
+    text-transform:uppercase;
+    text-align:center;
+  }
+
+  .integration-junction span {
+    height:1px;
+    background:#9bc4de;
+    flex:1;
+  }
+
+  .integration-junction p {
+    margin:0;
+  }
+
+  .integration-systems {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .integration-system {
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:17px;
+    min-width:0;
+  }
+
+  .system-heading {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    min-height:45px;
+  }
+
+  .system-code {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    flex:none;
+    background:#e6f2fb;
+    color:var(--blue);
+    font-weight:bold;
+    font-size:13px;
+    padding:8px 9px;
+    border-radius:7px;
+    min-width:46px;
+  }
+
+  .system-heading h4 {
+    font-size:15px;
+  }
+
+  .tool-example {
+    border-top:1px solid var(--border);
+    padding-top:13px;
+  }
+
+  .tool-label {
+    display:block;
+    font-size:10px;
+    letter-spacing:.6px;
+    font-weight:bold;
+    color:var(--blue);
+    text-transform:uppercase;
+    margin-bottom:5px;
+  }
+
+  .tool-example p {
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.45;
+    margin:0 0 10px;
+  }
+
+  .tool-example code {
+    display:block;
+    min-width:0;
+    overflow-wrap:anywhere;
+    font-family:Consolas,monospace;
+    font-size:12px;
+    border-radius:5px;
+    background:#f0f5f9;
+    color:#19496c;
+    padding:8px;
+  }
+
+  .integration-return {
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+    margin-top:18px;
+    border:1px solid #c4e1d7;
+    background:#edf8f5;
+    padding:17px;
+    border-radius:10px;
+  }
+
+  .return-icon {
+    width:30px;
+    height:30px;
+    border-radius:7px;
+    background:#d5eee4;
+    color:#166d52;
+    font-size:18px;
+    font-weight:bold;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    flex:none;
+  }
+
+  .integration-return p {
+    font-size:14px;
+    line-height:1.5;
+    color:#406357;
+    margin-top:5px;
+  }
+
+  .integration-foot {
+    font-size:12px;
+    line-height:1.45;
+    color:var(--muted);
+    margin-top:16px;
+  }
+
+  @media(max-width:900px) {
+    .integration-systems {
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .integration-flow {
+      grid-template-columns:minmax(0,1fr);
+      gap:16px;
+    }
+
+    .integration-stage:not(:last-child)::after {
+      top:100%;
+      left:50%;
+      height:17px;
+      width:2px;
+    }
+
+    .integration-diagram {
+      padding:24px;
+    }
+
+  }
+
+  @media(max-width:600px) {
+    .integration-systems {
+      grid-template-columns:minmax(0,1fr);
+    }
+
+    .integration-diagram {
+      padding:15px;
+    }
+
+    .integration-top {
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .integration-top h3 {
+      width:100%;
+      font-size:18px;
+    }
+
+    .integration-stage,.integration-system {
+      padding:15px;
+    }
+
+    .integration-stage h4 {
+      font-size:17px;
+    }
+
+    .integration-junction {
+      margin:20px 0 12px;
+      letter-spacing:.1px;
+      font-size:11px;
+      gap:7px;
+    }
+
+    .integration-return {
+      padding:13px;
+    }
+
+    .integration-return h4 {
+      font-size:16px;
+    }
+
+    .system-heading {
+      min-height:0;
+      margin-bottom:12px;
+    }
+
   }
 </style>
