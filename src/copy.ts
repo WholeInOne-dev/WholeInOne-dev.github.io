@@ -64,7 +64,16 @@ export interface Copy {
   administration: Section & { modules: Card[] };
   support: Section & { items: Card[]; gallery: Gallery };
   deployment: Section & { cards: Card[] };
-  roadmap: Omit<Section, "eyebrow"> & { badge: string; items: Card[] };
+  roadmap: Section & { items: Card[] };
+  integration: Section & {
+    diagramTitle: string;
+    stages: Card[];
+    access: string;
+    systems: { code: string; title: string; question: string; tool: string }[];
+    triggerLabel: string;
+    result: Card;
+    note: string;
+  };
   audiences: Section & { items: Card[] };
   closing: { title: string; body: string; cta: string };
   footer: string;
@@ -118,7 +127,7 @@ export const COPY: Record<Lang, Copy> = {
       title: "可追溯、可核對的回答。",
       intro: "以文件知識庫為優先，搜尋結果只是線索，原始來源才是回答依據。",
       steps: [
-        { title: "搜尋", body: "從 workspace 所選的文件中尋找相關段落。" },
+        { title: "搜尋", body: "從工作空間所選的文件中尋找相關段落。" },
         { title: "讀取原文", body: "回答前回到原始文件段落及圖片。" },
         { title: "回答並引用", body: "引用文件標題與頁碼；找不到依據時明確說明。" },
       ],
@@ -130,7 +139,7 @@ export const COPY: Record<Lang, Copy> = {
       features: [
         {
           title: "可檢視的 AI 對話",
-          body: "針對 workspace 文件提問。追蹤 AI 執行過程並檢視引用來源，不再把回答視為黑箱。",
+          body: "針對工作空間文件提問。追蹤 AI 執行過程並檢視引用來源，不再把回答視為黑箱。",
           points: ["串流回答與執行細節", "原始文字、頁碼引用與來源圖片", "上下文用量、停止與接續執行"],
           gallery: {
             shot: "chat",
@@ -148,7 +157,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           title: "有條理的組織知識庫",
-          body: "透過資料夾樹狀結構上傳與管理共用文件，依 workspace 選擇整個資料夾或個別文件。",
+          body: "透過資料夾樹狀結構上傳與管理共用文件，依工作空間選擇整個資料夾或個別文件。",
           points: ["PDF、掃描 PDF OCR、Office、純文字及 Markdown", "資料夾層級管理與背景處理", "以結構化原文段落支援精準檢索"],
           gallery: {
             shot: "documents",
@@ -157,8 +166,8 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           title: "讓對的人使用對的知識",
-          body: "依團隊、專案或課程建立專屬 workspace，獨立設定成員與文件範圍。",
-          points: ["Workspace 擁有者、策展人與成員", "文件選擇與資料夾授權", "釘選文件與 workspace 詞彙表"],
+          body: "依團隊、專案或課程建立專屬工作空間，獨立設定成員與文件範圍。",
+          points: ["擁有者、策展人與成員", "文件選擇與資料夾授權", "置頂文件與工作空間詞彙表"],
           gallery: {
             shot: "workspaces",
             alt: "Workspace 畫面：成員與文件選取範圍的管理",
@@ -167,7 +176,7 @@ export const COPY: Record<Lang, Copy> = {
         {
           title: "將回饋轉化為可信知識",
           body: "評分並標記需要更正的回答段落，由策展人審核回饋並核准可重複使用的 FAQ 知識。",
-          points: ["段落筆記與編輯請求", "審閱、編輯、核准或拒絕候選項目", "核准的 FAQ 成為可引用的知識來源"],
+          points: ["段落筆記與編輯請求", "審閱、編輯、核准或拒絕候選項目", "核准 FAQ 成為可引用的知識來源"],
           gallery: {
             shot: "faq",
             alt: "FAQ 畫面：候選項目與人工審核流程",
@@ -192,7 +201,7 @@ export const COPY: Record<Lang, Copy> = {
       items: [
         { title: "雙語操作指南", body: "不離開應用程式即可閱讀英文或繁體中文操作指南。" },
         { title: "情境式說明", body: "透過支援標籤旁的問號圖示，開啟相關操作說明。" },
-        { title: "依角色分類的指南", body: "查閱一般使用者、workspace 策展人與擁有者，以及管理員的專屬指南。" },
+        { title: "依角色分類的指南", body: "查閱一般使用者、工作空間策展人與擁有者，以及管理者的專屬指南。" },
       ],
       gallery: {
         shot: "help",
@@ -204,37 +213,56 @@ export const COPY: Record<Lang, Copy> = {
       title: "您的知識，由您掌控。",
       intro: "專為重視知識環境掌控權的組織設計，同時保留對話式 AI 的便利性。",
       cards: [
-        { title: "自主部署架構", body: "伺服器、資料庫與文件部署於組織的基礎設施，並自行設定模型服務。" },
-        { title: "權限管理設計", body: "管理帳號角色、使用者群組、資料夾授權及 workspace 成員。" },
+        { title: "自主部署架構", body: "依據資安、基礎設施與效能需求，獨立配置 AI 代理應用程式、使用者與組織資料儲存，以及大型語言模型（LLM）推論服務。" },
+        { title: "權限管理設計", body: "管理帳號角色、使用者群組、資料夾授權及工作空間成員。" },
         { title: "先有依據，再有回答", body: "將文件與工具輸出視為參考資料，並區分檢索與原始來源驗證。" },
-        {
-          title: "外掛與資料連接器",
-          body: "管理員可依 workspace 啟用工具外掛。為您的系統開發的資料連接器只執行預先定義的唯讀查詢，回答會註明資料來源、查詢名稱與查詢時間。",
-        },
       ],
     },
     roadmap: {
-      badge: "規劃中",
+      eyebrow: "06 / 未來規劃",
       title: "下一步規劃",
       intro: "以下為產品藍圖中的功能，最終範圍及時程將另行公告。",
       items: [
-        { title: "使用量與稽核", body: "依 workspace 及使用者提供使用量儀表板與事件紀錄。" },
-        { title: "網路搜尋與 MCP", body: "選用的網路搜尋，與文件來源分開標示；以及 MCP 用戶端。" },
+        { title: "使用量與稽核", body: "依工作空間及使用者提供使用量儀表板與事件紀錄。" },
+        { title: "網路搜尋與 MCP", body: "選用網路搜尋，與文件來源分開呈現，並提供 MCP 用戶端。" },
         { title: "嵌入式對話元件", body: "嵌入自有網站，並設定使用配額及允許的來源。" },
       ],
     },
+    integration: {
+      eyebrow: "07 / 系統整合",
+      title: "串接知識與組織內部系統。",
+      intro: "WholeInOne 的工具呼叫架構可透過設定的唯讀連接器串接內部應用系統。使用自然語言提問並取得相關資料，同時遵循各來源系統既有的存取權限。",
+      diagramTitle: "內部系統查詢流程",
+      stages: [
+        { title: "WholeInOne", body: "理解使用者提問與工作空間情境。" },
+        { title: "工具呼叫觸發", body: "依提問意圖選擇核准工具及必要參數。" },
+        { title: "權限檢核", body: "將使用者群組對應至受限的連接器帳號，由來源系統執行存取規則。" },
+      ],
+      access: "授權的唯讀查詢",
+      systems: [
+        { code: "ERP", title: "企業資源規劃", question: "查詢採購單 PO-1042 的狀態。", tool: "@erp.get_purchase_order" },
+        { code: "CRM", title: "客戶關係管理", question: "商機 OP-501 目前在哪個階段？", tool: "@crm.get_opportunity" },
+        { code: "SCM", title: "供應鏈管理", question: "SKU A-123 有多少可用庫存？", tool: "@scm.get_inventory" },
+        { code: "PLM", title: "產品生命週期管理", question: "零件 P-210 的核准版本為何？", tool: "@plm.get_revision" },
+        { code: "QMS", title: "品質管理系統", question: "批次 L-082 是否通過檢驗？", tool: "@qms.get_inspection" },
+        { code: "HRMS", title: "人力資源管理系統", question: "我還有多少天特休假？", tool: "@hrms.get_leave_balance" },
+      ],
+      triggerLabel: "工具呼叫觸發範例",
+      result: { title: "僅將已授權的資料回傳至 WholeInOne。", body: "權限不足時拒絕存取；不預設具備寫入權限。" },
+      note: "連接器的可用性、身分對應與查詢限制取決於部署及設定。",
+    },
     audiences: {
-      eyebrow: "06 / 適用對象",
+      eyebrow: "08 / 適用對象",
       title: "讓知識在各領域發揮價值。",
       intro: "從研究團隊到營運部門及內容組織。",
       items: [
-        { title: "學術與研究", body: "研究語料、教學教材與實驗室知識。" },
-        { title: "企業與營運", body: "標準作業程序、產品規格與內部文件。" },
-        { title: "出版與內容", body: "編輯參考、檔案庫及策展內容。" },
+        { title: "學術", body: "研究語料、教學教材與實驗室知識。" },
+        { title: "企業", body: "標準作業程序、產品規格與內部文件。" },
+        { title: "出版", body: "編輯參考、檔案庫及策展內容。" },
       ],
     },
     closing: { title: "讓您的知識為您工作。", body: "WholeInOne — 您的知識。您的 AI。", cta: "探索產品" },
-    footer: "© 2026 WholeInOne. 保留所有權利。",
+    footer: "Copyright© 2026 WholeInOne. 保留所有權利。",
   },
   en: {
     htmlLang: "en",
@@ -380,24 +408,14 @@ export const COPY: Record<Lang, Copy> = {
       intro:
         "Designed for organizations that need control of their knowledge environment, without giving up the convenience of conversational AI.",
       cards: [
-        {
-          title: "Self-hosted architecture",
-          body: "Run the server, databases and documents on your organization’s infrastructure. Configure your own model service.",
-        },
+        { title: "Self-hosted architecture", body: "Independently configure the AI agent application, user and organization data storage, and LLM inference to meet your security, infrastructure and performance requirements." },
         { title: "Access by design", body: "Manage account roles, user groups, folder grants and workspace membership." },
-        {
-          title: "Evidence before answers",
-          body: "Treat document and tool outputs as reference data, and separate retrieval from original-source verification.",
-        },
-        {
-          title: "Plugins and data connectors",
-          body: "An Admin enables tool plugins per workspace. Data connectors built for your systems run predefined, read-only queries, and answers cite the data source, query and query time.",
-        },
+        { title: "Evidence before answers", body: "Treat document and tool outputs as reference data, and separate retrieval from original-source verification." },
       ],
     },
     roadmap: {
-      badge: "Planned",
-      title: "What’s next",
+      eyebrow: "06 / FUTURE PLAN",
+      title: "What's next",
       intro: "Features on our roadmap. Final scope and timing will be announced.",
       items: [
         { title: "Usage and audit", body: "Usage dashboards per workspace and user, plus an event log." },
@@ -405,17 +423,40 @@ export const COPY: Record<Lang, Copy> = {
         { title: "Embedded chat widget", body: "Put it on your own site, with quotas and allowed origins." },
       ],
     },
+    integration: {
+      eyebrow: "07 / SYSTEM INTEGRATION",
+      title: "Connect your knowledge to your business systems.",
+      intro: "WholeInOne’s tool-calling architecture is designed to connect to internal applications through configured read-only connectors. Ask in natural language and retrieve relevant data while respecting the permissions already defined in each source system.",
+      diagramTitle: "How a system query works",
+      stages: [
+        { title: "WholeInOne", body: "Understand the user’s question and workspace context." },
+        { title: "Tool-call trigger", body: "Match the request to an approved tool and its required parameters." },
+        { title: "Permission check", body: "Map user groups to scoped connector accounts; the source system enforces its access rules." },
+      ],
+      access: "Authorized read-only requests",
+      systems: [
+        { code: "ERP", title: "Enterprise resource planning", question: "What is the status of PO-1042?", tool: "@erp.get_purchase_order" },
+        { code: "CRM", title: "Customer relationship management", question: "What stage is opportunity OP-501 in?", tool: "@crm.get_opportunity" },
+        { code: "SCM", title: "Supply chain management", question: "How much stock is available for SKU A-123?", tool: "@scm.get_inventory" },
+        { code: "PLM", title: "Product lifecycle management", question: "Which revision of part P-210 is approved?", tool: "@plm.get_revision" },
+        { code: "QMS", title: "Quality management system", question: "Did lot L-082 pass inspection?", tool: "@qms.get_inspection" },
+        { code: "HRMS", title: "Human resource management system", question: "How many annual leave days do I have left?", tool: "@hrms.get_leave_balance" },
+      ],
+      triggerLabel: "Example Tool Call Trigger",
+      result: { title: "Only authorized data returns to WholeInOne.", body: "Access is denied when permissions are insufficient. No write access is assumed." },
+      note: "Connector availability, identity mapping and query restrictions depend on deployment and configuration.",
+    },
     audiences: {
-      eyebrow: "06 / WHO IT’S FOR",
+      eyebrow: "08 / WHO IT'S FOR",
       title: "Knowledge belongs everywhere.",
       intro: "From research teams to operational departments and content organizations.",
       items: [
-        { title: "Academic & research", body: "Research corpora, teaching materials and lab knowledge." },
-        { title: "Enterprise & operations", body: "SOPs, product specifications and internal documentation." },
-        { title: "Publishing & content", body: "Editorial references, archives and curated content." },
+        { title: "Academic", body: "Research corpora, teaching materials and lab knowledge." },
+        { title: "Enterprise", body: "SOPs, product specifications and internal documentation." },
+        { title: "Publishing", body: "Editorial references, archives and curated content." },
       ],
     },
     closing: { title: "Make your knowledge work for you.", body: "WholeInOne — Your Knowledge. Your AI.", cta: "Explore product" },
-    footer: "© 2026 WholeInOne. All rights reserved.",
+    footer: "Copyright© 2026 WholeInOne. All rights reserved.",
   },
 };
